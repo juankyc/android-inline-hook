@@ -25,10 +25,15 @@ package com.bytedance.shadowhook.sample;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import com.bytedance.shadowhook.ShadowHook;
 import com.bytedance.shadowhook.systest.SysTest;
@@ -50,37 +55,47 @@ public class MainActivity extends AppCompatActivity {
 
     public void onUnitTestHookSymAddrClick(View view) {
         NativeHandler.nativeHookSymAddr(Build.VERSION.SDK_INT);
+        Toast.makeText(this, "Hook symbol address (unit test) done", Toast.LENGTH_SHORT).show();
     }
 
     public void onUnitTestHookSymNameClick(View view) {
         NativeHandler.nativeHookSymName(Build.VERSION.SDK_INT);
+        Toast.makeText(this, "Hook symbol name (unit test) done", Toast.LENGTH_SHORT).show();
     }
 
     public void onUnitTestUnhookClick(View view) {
         NativeHandler.nativeUnhook();
+        Toast.makeText(this, "Unhook (unit test) done", Toast.LENGTH_SHORT).show();
     }
 
     public void onUnitTestLoadClick(View view) {
-        if(!hookee2Loaded) {
+        if (!hookee2Loaded) {
             hookee2Loaded = true;
             System.loadLibrary("hookee2");
+            Toast.makeText(this, "Load libhookee2.so done", Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(this, "libhookee2.so already loaded", Toast.LENGTH_SHORT).show();
         }
     }
 
     public void onUnitTestRunClick(View view) {
         NativeHandler.nativeRun(hookee2Loaded);
+        Toast.makeText(this, "Run (unit test) done", Toast.LENGTH_SHORT).show();
     }
 
     public void onSystemTestHookClick(View view) {
         SysTest.hook();
+        Toast.makeText(this, "Hook (system test) done", Toast.LENGTH_SHORT).show();
     }
 
     public void onSystemTestUnhookClick(View view) {
         SysTest.unhook();
+        Toast.makeText(this, "Unhook (system test) done", Toast.LENGTH_SHORT).show();
     }
 
     public void onSystemTestRunClick(View view) {
         SysTest.run();
+        Toast.makeText(this, "Run (system test) done", Toast.LENGTH_SHORT).show();
     }
 
     public void onGetRecordsClick(View view) {
@@ -91,6 +106,7 @@ public class MainActivity extends AppCompatActivity {
                 Log.i(tag, line);
             }
         }
+        Toast.makeText(this, "Get records done. Check logcat.", Toast.LENGTH_SHORT).show();
     }
 
     public void onDumpRecordsClick(View view) {
@@ -111,6 +127,19 @@ public class MainActivity extends AppCompatActivity {
                     br.close();
                 } catch (Exception ignored) {
                 }
+            }
+        }
+        Toast.makeText(this, "Dump records done. Check logcat.", Toast.LENGTH_SHORT).show();
+    }
+
+    public void onLogcatCommandClick(View view) {
+        if (view instanceof TextView) {
+            String text = ((TextView) view).getText().toString();
+            ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            ClipData clip = ClipData.newPlainText("logcat command", text);
+            if (clipboard != null) {
+                clipboard.setPrimaryClip(clip);
+                Toast.makeText(this, "Command copied to clipboard", Toast.LENGTH_SHORT).show();
             }
         }
     }
