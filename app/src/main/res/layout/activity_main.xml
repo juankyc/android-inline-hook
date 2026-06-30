@@ -16,7 +16,11 @@
             android:orientation="vertical">
 
             <TextView style="@style/Theme.TextView.Top"
-                android:text="adb logcat -b main -s shadowhook_tag" />
+                android:text="adb logcat -b main -s shadowhook_tag"
+                android:onClick="onLogcatCommandClick"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Tap to copy logcat command" />
 
             <TextView style="@style/Theme.TextView.Title"
                 android:text="1. unit test"  />
