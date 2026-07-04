@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">shadowhook</string>
+    <string name="toast_hook_sym_addr">Hook by symbol address...</string>
+    <string name="toast_hook_sym_name">Hook by symbol name...</string>
+    <string name="toast_unhooked">Unhooked</string>
+    <string name="toast_lib_loaded">libhookee2.so loaded</string>
+    <string name="btn_lib_loaded">libhookee2.so loaded</string>
+    <string name="toast_running_unit_test">Running unit test...</string>
+    <string name="toast_system_hook">System hook...</string>
+    <string name="toast_system_unhook">System unhook...</string>
+    <string name="toast_running_system_test">Running system test...</string>
+    <string name="toast_records_logcat">Records sent to logcat</string>
+    <string name="toast_records_dumped">Records dumped to file and logcat</string>
 </resources>
