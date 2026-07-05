@@ -25,10 +25,15 @@ package com.bytedance.shadowhook.sample;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import com.bytedance.shadowhook.ShadowHook;
 import com.bytedance.shadowhook.systest.SysTest;
@@ -46,6 +51,16 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+    }
+
+    public void onLogcatCommandClick(View view) {
+        if (view instanceof TextView) {
+            String text = ((TextView) view).getText().toString();
+            ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            ClipData clip = ClipData.newPlainText("logcat command", text);
+            clipboard.setPrimaryClip(clip);
+            Toast.makeText(this, R.string.copy_to_clipboard, Toast.LENGTH_SHORT).show();
+        }
     }
 
     public void onUnitTestHookSymAddrClick(View view) {
