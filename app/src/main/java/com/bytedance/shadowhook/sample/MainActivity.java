@@ -29,6 +29,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.Button;
+import android.widget.Toast;
 
 import com.bytedance.shadowhook.ShadowHook;
 import com.bytedance.shadowhook.systest.SysTest;
@@ -64,6 +66,12 @@ public class MainActivity extends AppCompatActivity {
         if(!hookee2Loaded) {
             hookee2Loaded = true;
             System.loadLibrary("hookee2");
+            if (view instanceof Button) {
+                Button btn = (Button) view;
+                btn.setEnabled(false);
+                btn.setText(R.string.lib_loaded);
+            }
+            Toast.makeText(this, R.string.lib_loaded, Toast.LENGTH_SHORT).show();
         }
     }
 
