@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">shadowhook</string>
+    <string name="load_libhookee2">load libhookee2.so (automatically hook)</string>
+    <string name="load_libhookee2_done">libhookee2.so loaded</string>
 </resources>
