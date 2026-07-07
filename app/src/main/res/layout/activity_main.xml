@@ -39,7 +39,7 @@
             <Button style="@style/Theme.Button.Red"
                 android:id="@+id/unitTestLoad"
                 android:onClick="onUnitTestLoadClick"
-                android:text="load libhookee2.so (automatically hook)" />
+                android:text="@string/load_libhookee2" />
 
             <Button style="@style/Theme.Button.Red"
                 android:id="@+id/unitTestRun"
