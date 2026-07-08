@@ -16,6 +16,11 @@
             android:orientation="vertical">
 
             <TextView style="@style/Theme.TextView.Top"
+                android:id="@+id/adbCommand"
+                android:onClick="onAdbCommandClick"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground"
                 android:text="adb logcat -b main -s shadowhook_tag" />
 
             <TextView style="@style/Theme.TextView.Title"
