@@ -25,10 +25,16 @@ package com.bytedance.shadowhook.sample;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import com.bytedance.shadowhook.ShadowHook;
 import com.bytedance.shadowhook.systest.SysTest;
@@ -62,8 +68,31 @@ public class MainActivity extends AppCompatActivity {
 
     public void onUnitTestLoadClick(View view) {
         if(!hookee2Loaded) {
-            hookee2Loaded = true;
-            System.loadLibrary("hookee2");
+            try {
+                System.loadLibrary("hookee2");
+                hookee2Loaded = true;
+                if (view instanceof Button) {
+                    Button button = (Button) view;
+                    button.setEnabled(false);
+                    button.setText(R.string.libhookee2_loaded);
+                }
+                Toast.makeText(this, R.string.libhookee2_loaded_toast, Toast.LENGTH_SHORT).show();
+            } catch (Throwable t) {
+                Log.e(tag, "loadLibrary hookee2 failed", t);
+                Toast.makeText(this, "Load failed: " + t.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        }
+    }
+
+    public void onAdbCommandClick(View view) {
+        if (view instanceof TextView) {
+            CharSequence text = ((TextView) view).getText();
+            ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            ClipData clip = ClipData.newPlainText("adb command", text);
+            if (clipboard != null) {
+                clipboard.setPrimaryClip(clip);
+                Toast.makeText(this, R.string.adb_command_copied, Toast.LENGTH_SHORT).show();
+            }
         }
     }
 
