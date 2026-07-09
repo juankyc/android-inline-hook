@@ -25,10 +25,17 @@ package com.bytedance.shadowhook.sample;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
+import androidx.annotation.NonNull;
 import android.util.Log;
 import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import com.bytedance.shadowhook.ShadowHook;
 import com.bytedance.shadowhook.systest.SysTest;
@@ -46,6 +53,29 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        if (savedInstanceState != null) {
+            hookee2Loaded = savedInstanceState.getBoolean("hookee2Loaded", false);
+        }
+
+        if (hookee2Loaded) {
+            Button btn = findViewById(R.id.unitTestLoad);
+            btn.setEnabled(false);
+            btn.setText(R.string.lib_hookee2_loaded);
+        }
+
+        TextView adbCommand = findViewById(R.id.adb_command);
+        adbCommand.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                ClipData clip = ClipData.newPlainText("ADB command", getString(R.string.adb_log_command));
+                if (clipboard != null) {
+                    clipboard.setPrimaryClip(clip);
+                    Toast.makeText(MainActivity.this, R.string.adb_log_copied, Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
     }
 
     public void onUnitTestHookSymAddrClick(View view) {
@@ -64,6 +94,10 @@ public class MainActivity extends AppCompatActivity {
         if(!hookee2Loaded) {
             hookee2Loaded = true;
             System.loadLibrary("hookee2");
+
+            Button btn = (Button) view;
+            btn.setEnabled(false);
+            btn.setText(R.string.lib_hookee2_loaded);
         }
     }
 
@@ -91,6 +125,12 @@ public class MainActivity extends AppCompatActivity {
                 Log.i(tag, line);
             }
         }
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean("hookee2Loaded", hookee2Loaded);
     }
 
     public void onDumpRecordsClick(View view) {
