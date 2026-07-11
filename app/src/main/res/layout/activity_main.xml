@@ -16,7 +16,12 @@
             android:orientation="vertical">
 
             <TextView style="@style/Theme.TextView.Top"
-                android:text="adb logcat -b main -s shadowhook_tag" />
+                android:id="@+id/adbCommand"
+                android:text="@string/adb_log_command"
+                android:foreground="?android:attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/copy_adb_desc" />
 
             <TextView style="@style/Theme.TextView.Title"
                 android:text="1. unit test"  />
@@ -39,7 +44,7 @@
             <Button style="@style/Theme.Button.Red"
                 android:id="@+id/unitTestLoad"
                 android:onClick="onUnitTestLoadClick"
-                android:text="load libhookee2.so (automatically hook)" />
+                android:text="@string/lib_load_initial" />
 
             <Button style="@style/Theme.Button.Red"
                 android:id="@+id/unitTestRun"

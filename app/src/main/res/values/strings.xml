@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">shadowhook</string>
+    <string name="adb_log_command">adb logcat -b main -s shadowhook_tag</string>
+    <string name="copy_adb_desc">Copy ADB logcat command</string>
+    <string name="copy_adb_success">ADB command copied to clipboard</string>
+    <string name="lib_load_initial">load libhookee2.so (automatically hook)</string>
+    <string name="lib_loaded">libhookee2.so loaded</string>
+    <string name="hook_success">Hooking completed</string>
+    <string name="unhook_success">Unhooking completed</string>
+    <string name="run_success">Running completed</string>
+    <string name="records_success">Records retrieved to logcat</string>
 </resources>

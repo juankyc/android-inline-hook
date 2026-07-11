@@ -23,12 +23,19 @@
 
 package com.bytedance.shadowhook.sample;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import com.bytedance.shadowhook.ShadowHook;
 import com.bytedance.shadowhook.systest.SysTest;
@@ -46,41 +53,82 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        findViewById(R.id.adbCommand).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                ClipData clip = ClipData.newPlainText("adb_command", ((TextView) v).getText());
+                if (clipboard != null) {
+                    clipboard.setPrimaryClip(clip);
+                    Toast.makeText(MainActivity.this, R.string.copy_adb_success, Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean("hookee2Loaded", hookee2Loaded);
+    }
+
+    @Override
+    protected void onRestoreInstanceState(@NonNull Bundle savedInstanceState) {
+        super.onRestoreInstanceState(savedInstanceState);
+        hookee2Loaded = savedInstanceState.getBoolean("hookee2Loaded");
+        if (hookee2Loaded) {
+            updateLoadButton();
+        }
+    }
+
+    private void updateLoadButton() {
+        Button btn = findViewById(R.id.unitTestLoad);
+        btn.setEnabled(false);
+        btn.setText(R.string.lib_loaded);
     }
 
     public void onUnitTestHookSymAddrClick(View view) {
         NativeHandler.nativeHookSymAddr(Build.VERSION.SDK_INT);
+        Toast.makeText(this, R.string.hook_success, Toast.LENGTH_SHORT).show();
     }
 
     public void onUnitTestHookSymNameClick(View view) {
         NativeHandler.nativeHookSymName(Build.VERSION.SDK_INT);
+        Toast.makeText(this, R.string.hook_success, Toast.LENGTH_SHORT).show();
     }
 
     public void onUnitTestUnhookClick(View view) {
         NativeHandler.nativeUnhook();
+        Toast.makeText(this, R.string.unhook_success, Toast.LENGTH_SHORT).show();
     }
 
     public void onUnitTestLoadClick(View view) {
         if(!hookee2Loaded) {
             hookee2Loaded = true;
             System.loadLibrary("hookee2");
+            updateLoadButton();
         }
     }
 
     public void onUnitTestRunClick(View view) {
         NativeHandler.nativeRun(hookee2Loaded);
+        Toast.makeText(this, R.string.run_success, Toast.LENGTH_SHORT).show();
     }
 
     public void onSystemTestHookClick(View view) {
         SysTest.hook();
+        Toast.makeText(this, R.string.hook_success, Toast.LENGTH_SHORT).show();
     }
 
     public void onSystemTestUnhookClick(View view) {
         SysTest.unhook();
+        Toast.makeText(this, R.string.unhook_success, Toast.LENGTH_SHORT).show();
     }
 
     public void onSystemTestRunClick(View view) {
         SysTest.run();
+        Toast.makeText(this, R.string.run_success, Toast.LENGTH_SHORT).show();
     }
 
     public void onGetRecordsClick(View view) {
@@ -90,6 +138,7 @@ public class MainActivity extends AppCompatActivity {
             for (String line : records.split("\n")) {
                 Log.i(tag, line);
             }
+            Toast.makeText(this, R.string.records_success, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -112,6 +161,7 @@ public class MainActivity extends AppCompatActivity {
                 } catch (Exception ignored) {
                 }
             }
+            Toast.makeText(this, R.string.records_success, Toast.LENGTH_SHORT).show();
         }
     }
 }
