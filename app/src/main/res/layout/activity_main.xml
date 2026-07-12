@@ -16,7 +16,13 @@
             android:orientation="vertical">
 
             <TextView style="@style/Theme.TextView.Top"
-                android:text="adb logcat -b main -s shadowhook_tag" />
+                android:id="@+id/adbCommand"
+                android:text="adb logcat -b main -s shadowhook_tag"
+                android:onClick="onAdbCommandClick"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground"
+                android:contentDescription="@string/adb_command_content_description" />
 
             <TextView style="@style/Theme.TextView.Title"
                 android:text="1. unit test"  />
