@@ -16,66 +16,69 @@
             android:orientation="vertical">
 
             <TextView style="@style/Theme.TextView.Top"
-                android:text="adb logcat -b main -s shadowhook_tag" />
+                android:text="@string/adb_command"
+                android:onClick="onAdbCommandClick"
+                android:foreground="?android:attr/selectableItemBackground"
+                android:contentDescription="@string/adb_command_description" />
 
             <TextView style="@style/Theme.TextView.Title"
-                android:text="1. unit test"  />
+                android:text="@string/unit_test_title"  />
 
             <Button style="@style/Theme.Button"
                 android:id="@+id/unitTestHookSymAddr"
                 android:onClick="onUnitTestHookSymAddrClick"
-                android:text="hook symbol address" />
+                android:text="@string/unit_test_hook_sym_addr" />
 
             <Button style="@style/Theme.Button"
                 android:id="@+id/unitTestHookSymName"
                 android:onClick="onUnitTestHookSymNameClick"
-                android:text="hook symbol name" />
+                android:text="@string/unit_test_hook_sym_name" />
 
             <Button style="@style/Theme.Button"
                 android:id="@+id/unitTestUnhook"
                 android:onClick="onUnitTestUnhookClick"
-                android:text="unhook" />
+                android:text="@string/unit_test_unhook" />
 
             <Button style="@style/Theme.Button.Red"
                 android:id="@+id/unitTestLoad"
                 android:onClick="onUnitTestLoadClick"
-                android:text="load libhookee2.so (automatically hook)" />
+                android:text="@string/unit_test_load" />
 
             <Button style="@style/Theme.Button.Red"
                 android:id="@+id/unitTestRun"
                 android:onClick="onUnitTestRunClick"
-                android:text="run" />
+                android:text="@string/unit_test_run" />
 
             <TextView style="@style/Theme.TextView.Title"
-                android:text="2. system test"  />
+                android:text="@string/system_test_title"  />
 
             <Button style="@style/Theme.Button"
                 android:id="@+id/systemtestTestHook"
                 android:onClick="onSystemTestHookClick"
-                android:text="hook" />
+                android:text="@string/system_test_hook" />
 
             <Button style="@style/Theme.Button"
                 android:id="@+id/systemtestTestUnhook"
                 android:onClick="onSystemTestUnhookClick"
-                android:text="unhook" />
+                android:text="@string/system_test_unhook" />
 
             <Button style="@style/Theme.Button.Red"
                 android:id="@+id/systemtestTestRun"
                 android:onClick="onSystemTestRunClick"
-                android:text="run" />
+                android:text="@string/system_test_run" />
 
             <TextView style="@style/Theme.TextView.Title"
-                android:text="3. operation records"  />
+                android:text="@string/operation_records_title"  />
 
             <Button style="@style/Theme.Button"
                 android:id="@+id/getRecords"
                 android:onClick="onGetRecordsClick"
-                android:text="get records (as a string)" />
+                android:text="@string/get_records" />
 
             <Button style="@style/Theme.Button"
                 android:id="@+id/dumpRecords"
                 android:onClick="onDumpRecordsClick"
-                android:text="dump records (to FD)" />
+                android:text="@string/dump_records" />
 
 
         </LinearLayout>
