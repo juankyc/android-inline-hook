@@ -1,3 +1,20 @@
 <resources>
     <string name="app_name">shadowhook</string>
+    <string name="adb_command">adb logcat -b main -s shadowhook_tag</string>
+    <string name="adb_command_description">Copy ADB logcat command</string>
+    <string name="unit_test_title">1. unit test</string>
+    <string name="unit_test_hook_sym_addr">hook symbol address</string>
+    <string name="unit_test_hook_sym_name">hook symbol name</string>
+    <string name="unit_test_unhook">unhook</string>
+    <string name="unit_test_load">load libhookee2.so (automatically hook)</string>
+    <string name="unit_test_loaded">libhookee2.so loaded</string>
+    <string name="unit_test_run">run</string>
+    <string name="system_test_title">2. system test</string>
+    <string name="system_test_hook">hook</string>
+    <string name="system_test_unhook">unhook</string>
+    <string name="system_test_run">run</string>
+    <string name="operation_records_title">3. operation records</string>
+    <string name="get_records">get records (as a string)</string>
+    <string name="dump_records">dump records (to FD)</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
 </resources>

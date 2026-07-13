@@ -23,12 +23,18 @@
 
 package com.bytedance.shadowhook.sample;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.Button;
+import android.widget.Toast;
 
 import com.bytedance.shadowhook.ShadowHook;
 import com.bytedance.shadowhook.systest.SysTest;
@@ -40,12 +46,37 @@ import java.io.FileReader;
 public class MainActivity extends AppCompatActivity {
 
     private static final String tag = "shadowhook_tag";
+    private static final String STATE_HOOKEE2_LOADED = "hookee2_loaded";
     private boolean hookee2Loaded = false;
+    private Button btnUnitTestLoad;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        btnUnitTestLoad = findViewById(R.id.unitTestLoad);
+        if (savedInstanceState != null) {
+            hookee2Loaded = savedInstanceState.getBoolean(STATE_HOOKEE2_LOADED, false);
+            if (hookee2Loaded) {
+                updateLoadButton();
+            }
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean(STATE_HOOKEE2_LOADED, hookee2Loaded);
+    }
+
+    public void onAdbCommandClick(View view) {
+        ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        ClipData clip = ClipData.newPlainText("adb command", getString(R.string.adb_command));
+        if (clipboard != null) {
+            clipboard.setPrimaryClip(clip);
+            Toast.makeText(this, R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show();
+        }
     }
 
     public void onUnitTestHookSymAddrClick(View view) {
@@ -64,6 +95,14 @@ public class MainActivity extends AppCompatActivity {
         if(!hookee2Loaded) {
             hookee2Loaded = true;
             System.loadLibrary("hookee2");
+            updateLoadButton();
+        }
+    }
+
+    private void updateLoadButton() {
+        if (btnUnitTestLoad != null) {
+            btnUnitTestLoad.setEnabled(false);
+            btnUnitTestLoad.setText(R.string.unit_test_loaded);
         }
     }
 
